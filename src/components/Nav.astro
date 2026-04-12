@@ -1,0 +1,33 @@
+---
+interface Props {
+  active?: string;
+}
+
+const { active } = Astro.props;
+
+const links = [
+  { href: "/", label: "Home", id: "home" },
+  { href: "/download", label: "Download", id: "download" },
+  { href: "/about", label: "About", id: "about" },
+  { href: "https://github.com/orda-oss", label: "GitHub", id: "github", external: true },
+];
+---
+
+<nav>
+  <a href="/" class="wordmark">orda.chat<span class="beta">beta</span></a>
+  <div class="nav-right">
+    {
+      links.map((link) =>
+        link.external ? (
+          <a href={link.href} target="_blank" rel="noopener">
+            {link.label}
+          </a>
+        ) : (
+          <a href={link.href} class={active === link.id ? "active" : ""}>
+            {link.label}
+          </a>
+        ),
+      )
+    }
+  </div>
+</nav>

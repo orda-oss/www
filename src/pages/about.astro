@@ -1,0 +1,109 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="About — orda.chat"
+  description="Orda is a self-hosted communication platform with a bring-your-own-cloud architecture. Built by a solo engineer. Open source server and installer."
+  active="about"
+>
+  <section class="page">
+    <div class="page-header">
+      <div class="page-title">
+        <h1>About Orda</h1>
+        <span class="page-sub">A self-hosted communication platform</span>
+      </div>
+      <img src="/logo.png" alt="Orda logo" class="page-logo" width="64" height="64" />
+    </div>
+
+    <p>
+      Orda is a desktop chat app for groups that want to own their own infrastructure.
+      Voice, video, and text channels — the basics of modern team chat — on a server
+      you control.
+    </p>
+
+    <h2>The architecture</h2>
+    <p>
+      There are three pieces:
+    </p>
+    <ul>
+      <li>
+        <strong>The desktop app</strong>, written in Tauri (Rust + Svelte). Runs on
+        macOS and Windows. Tiny binary, fast launch, no Chromium runtime to ship.
+      </li>
+      <li>
+        <strong>Your server</strong>, called <code>orda-server</code>. A small Rust binary
+        that handles WebSocket signaling, channels, members, and messages. Stores
+        everything in an encrypted SQLite database. You run it on a VPS, a homelab box,
+        or any machine reachable via a direct, public IP address (no NAT or load
+        balancer in front of it for now).<br />
+        It can support multiple communities on the same machine.
+      </li>
+      <li>
+        <strong>The central API</strong>, which handles accounts, authentication, and
+        tells your desktop app where to find your servers.
+        <span class="emph">It does <strong>not</strong> see your messages, ever.</span>
+        It only knows that an account exists, what email it has, and which server
+        memberships to look up.
+      </li>
+    </ul>
+
+    <p>
+      <strong>The split matters.</strong> With traditional SaaS chat (Discord, Slack, and similar),
+      every message goes through the vendor's servers, where it can be scanned,
+      archived, or compelled by legal process. With Orda, messages go from your client
+      directly to the server you (or your community) operates. The central API is not
+      in the loop.
+    </p>
+
+    <h2>Open source</h2>
+    <p>
+      The server and the installer are open source on
+      <a href="https://github.com/orda-oss" target="_blank" rel="noopener">GitHub</a>:
+    </p>
+    <ul class="repo-list">
+      <li>
+        <a
+          href="https://github.com/orda-oss/server"
+          target="_blank"
+          rel="noopener"
+          class="repo-name">orda-oss/server</a
+        >
+        <span class="repo-desc">The self-hosted server binary</span>
+      </li>
+      <li>
+        <a
+          href="https://github.com/orda-oss/installer"
+          target="_blank"
+          rel="noopener"
+          class="repo-name">orda-oss/installer</a
+        >
+        <span class="repo-desc">One-command installer that sets up the server, TLS, and DNS on a fresh VM</span>
+      </li>
+    </ul>
+    <p>
+      The desktop app and the central API are currently closed source.
+    </p>
+
+    <h2>Who built this</h2>
+    <p>
+      Orda is built by a solo engineer who got tired of paying rent on someone else's
+      chat server. There's no team page. No fake about-us. Just one person trying to
+      make self-hosted chat actually nice to use.
+    </p>
+
+    <h2>Where it's going</h2>
+    <p>
+      Orda is in public beta. Things will break. Features will land. The goal is a
+      stable v1 you can run for your team or community without thinking about it.
+      After that: mobile apps, file sharing, search, and a few other things on
+      <a href="https://github.com/orda-oss" target="_blank" rel="noopener">the roadmap</a>.
+    </p>
+
+    <h2>Questions?</h2>
+    <p>
+      Email <a href="mailto:hello@joinorda.com">hello@joinorda.com</a> or open an
+      issue on GitHub. See the <a href="/contact">contact page</a> for more.
+    </p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,156 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Not found — orda.chat"
+  description="The page you were looking for doesn't exist on orda.chat."
+>
+  <section class="not-found">
+    <div class="big">404</div>
+    <h1>NOT FOUND</h1>
+    <p>
+      This page doesn't exist on orda.chat.
+      <br />
+      Maybe a typo, maybe a stale link, maybe something that moved.
+    </p>
+    <p class="hint">
+      Try one of these instead.
+    </p>
+
+    <div class="actions">
+      <a href="/" class="action-link">Home</a>
+      <a href="/download" class="action-link">Download</a>
+      <a href="/about" class="action-link">About</a>
+      <a href="/contact" class="action-link">Contact</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    border: 2px solid var(--black);
+    background: var(--white);
+    box-shadow: var(--shadow);
+    padding: 3rem 2.5rem 2.5rem;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .not-found::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--coral) 8%, var(--white));
+    z-index: 0;
+  }
+
+  .not-found > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .not-found .big {
+    font-family: "DM Mono", monospace;
+    font-size: 96px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--coral);
+    letter-spacing: -2px;
+    margin-bottom: 0.5rem;
+    user-select: none;
+  }
+
+  .not-found h1 {
+    font-family: "Epilogue", sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    margin-bottom: 1rem;
+    user-select: none;
+  }
+
+  .nf-logo {
+    display: block;
+    margin: 0 auto 1rem;
+    image-rendering: -webkit-optimize-contrast;
+  }
+
+  .not-found p {
+    font-size: 15px;
+    color: #555;
+    max-width: 44ch;
+    margin: 0 auto 0.75rem;
+    line-height: 1.55;
+  }
+
+  .not-found .hint {
+    font-family: "DM Mono", monospace;
+    font-size: 12px;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+
+  .action-link {
+    font-family: "DM Mono", monospace;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.6rem 1.2rem;
+    border: 2px solid var(--black);
+    box-shadow: var(--shadow-sm);
+    background: var(--white);
+    color: var(--black);
+    cursor: pointer;
+    display: inline-block;
+    transition:
+      transform 0.12s,
+      box-shadow 0.12s;
+  }
+
+  .action-link:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--black);
+  }
+
+  .action-link:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--black);
+  }
+
+  .action-link:nth-child(1):hover {
+    background: var(--lime);
+  }
+  .action-link:nth-child(2):hover {
+    background: var(--peach);
+  }
+  .action-link:nth-child(3):hover {
+    background: var(--sky);
+  }
+  .action-link:nth-child(4):hover {
+    background: var(--lavender);
+  }
+
+  @media (max-width: 600px) {
+    .not-found {
+      padding: 2rem 1.25rem;
+    }
+
+    .not-found .big {
+      font-size: 64px;
+    }
+  }
+</style>

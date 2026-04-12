@@ -1,0 +1,56 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import DownloadButton from "../components/DownloadButton.astro";
+---
+
+<BaseLayout
+  title="Download — orda.chat"
+  description="Download the Orda desktop app for macOS (Apple Silicon and Intel) and Windows. Free, signed and notarized, currently in beta."
+  active="download"
+>
+  <section class="page">
+    <div class="page-header">
+      <div class="page-title">
+        <h1>Download Orda</h1>
+        <span class="page-sub">Desktop app, free, beta</span>
+      </div>
+      <img src="/logo.png" alt="Orda logo" class="page-logo" width="64" height="64" />
+    </div>
+
+    <div class="notice">
+      <strong>Beta software notice.</strong> Orda is under active development. Bugs,
+      outages, and data loss are all possible across the desktop app, the central API,
+      and self-hosted servers. Read the
+      <a href="/terms">Terms of Service</a> before signing up.
+    </div>
+
+    <p>
+      Pick a build for your machine. Same features, same UI, same speed across
+      every platform.
+    </p>
+
+    <DownloadButton variant="list" />
+
+    <h2>System requirements</h2>
+    <ul>
+      <li><strong>macOS:</strong> 10.13 (High Sierra) or newer. Apple Silicon and Intel both supported.</li>
+      <li><strong>Windows:</strong> Windows 10 or newer (x86_64).</li>
+      <li><strong>Mobile:</strong> iOS and Android apps will arrive eventually. No date.</li>
+    </ul>
+
+    <h2>Auto-updates</h2>
+    <p>
+      Orda checks for updates on launch and prompts you when one is available.
+      You can also trigger a check manually from the About section in settings.
+      Updates are cryptographically signed and applied in place.
+    </p>
+
+    <h2>Trouble installing?</h2>
+    <p>
+      File an issue on
+      <a href="https://github.com/orda-oss" target="_blank" rel="noopener">GitHub</a>
+      or reach out at
+      <a href="mailto:hello@joinorda.com">hello@joinorda.com</a>.
+    </p>
+  </section>
+</BaseLayout>
