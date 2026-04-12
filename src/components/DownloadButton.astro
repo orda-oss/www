@@ -111,7 +111,11 @@ const { variant = "hero" } = Astro.props;
   // Fetches latest.json from R2 and populates download links by platform key.
   // Platform keys match the Tauri updater format: darwin-aarch64, darwin-x86_64, windows-x86_64.
   // Updater uses .app.tar.gz on macOS; we swap to .dmg for direct downloads.
-  type PlatformEntry = { signature: string; url: string };
+  type PlatformEntry = {
+    signature: string;
+    url: string;
+    download_url?: string;
+  };
   type Manifest = {
     version: string;
     pub_date: string;
@@ -120,14 +124,11 @@ const { variant = "hero" } = Astro.props;
 
   const MANIFEST_URL = "https://releases.orda.chat/latest.json";
 
-  function toInstallerUrl(updaterUrl: string, platform: string): string {
-    if (!updaterUrl) return "#";
-    if (platform.startsWith("windows")) {
-      // Windows update artifact IS the .msi
-      return updaterUrl;
-    }
-    // darwin-* uses .app.tar.gz for the updater bundle, swap to .dmg for downloads
-    return updaterUrl.replace(/\.app\.tar\.gz$/, ".dmg");
+  function toDownloadUrl(entry: PlatformEntry): string {
+    // Prefer explicit download_url (DMG for macOS, MSI for Windows)
+    if (entry.download_url) return entry.download_url;
+    // Fallback for older manifests without download_url
+    return entry.url || "#";
   }
 
   function detectDefaultPlatform(): { platform: string; label: string } {
@@ -184,7 +185,7 @@ const { variant = "hero" } = Astro.props;
     // Set primary CTA href
     if (main) {
       const entry = manifest.platforms[detected.platform];
-      if (entry?.url) main.href = toInstallerUrl(entry.url, detected.platform);
+      if (entry) main.href = toDownloadUrl(entry);
     }
 
     // Set every dl-link by platform key
@@ -192,7 +193,7 @@ const { variant = "hero" } = Astro.props;
       const p = link.getAttribute("data-platform");
       if (!p) return;
       const entry = manifest.platforms[p];
-      if (entry?.url) link.href = toInstallerUrl(entry.url, p);
+      if (entry) link.href = toDownloadUrl(entry);
     });
   }
 
