@@ -3216,9 +3216,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"orda-web@workspace:.":
+"orda-www@workspace:.":
   version: 0.0.0-use.local
-  resolution: "orda-web@workspace:."
+  resolution: "orda-www@workspace:."
   dependencies:
     "@astrojs/cloudflare": "npm:^13.1.8"
     astro: "npm:^6.1.5"

@@ -11,35 +11,70 @@ import DownloadButton from "../components/DownloadButton.astro";
     <div class="hero-header">
       <div class="hero-title">
         <h1>Your camp. Your cloud.</h1>
-        <p class="hero-lead">Voice, video, and messaging on infrastructure you control.</p>
-        <p class="hero-sub">Download the app, join a server or start your own.</p>
+        <p class="hero-lead">
+          Voice, video, and messaging on infrastructure you control.
+        </p>
+        <p class="hero-sub">
+          Download the app, join a server, or host your own.
+        </p>
       </div>
-      <img src="/logo.png" alt="Orda" class="hero-logo" width="64" height="64" />
+      <img
+        src="/logo.png"
+        alt="Orda"
+        class="hero-logo"
+        width="64"
+        height="64"
+      />
     </div>
     <DownloadButton variant="hero" />
   </section>
 
   <div class="section-header">How it works</div>
-  <div class="step-cards">
-    <div class="step-card">
-      <div class="step-n">1</div>
-      <div class="step-text">
-        <strong>Download the app and register</strong>
-        <span>Grab the desktop app, create your account, and you're in.</span>
+  <div class="how-grid">
+    <div class="how-col how-join">
+      <div class="how-col-title">Joining a server</div>
+      <div class="how-step">
+        <div class="step-n">1</div>
+        <div class="step-text">
+          <strong>Download the app</strong>
+          <span>Create an account and you're ready to go.</span>
+        </div>
+      </div>
+      <div class="how-step">
+        <div class="step-n">2</div>
+        <div class="step-text">
+          <strong>Enter an invite code</strong>
+          <span>Get a code from a server host. Enter it, you're in.</span>
+        </div>
       </div>
     </div>
-    <div class="step-card">
-      <div class="step-n">2</div>
-      <div class="step-text">
-        <strong>Join or create a server</strong>
-        <span>Join an existing server with an invite, or create your own.</span>
+    <div class="how-col how-host">
+      <div class="how-col-title">Hosting your own</div>
+      <div class="how-step">
+        <div class="step-n">1</div>
+        <div class="step-text">
+          <strong>Get a VPS with a static IP</strong>
+          <span
+            >Any cloud provider. <abbr
+              title="4 CPU / 8 GB RAM is usually enough. Direct, static public IP required."
+              class="how-tip">Direct, static public IP required.</abbr
+            ></span
+          >
+        </div>
+      </div>
+      <div class="how-step">
+        <div class="step-n">2</div>
+        <div class="step-text">
+          <strong>Run the installer</strong>
+          <span>One command sets up TLS, DNS, and the server.</span>
+        </div>
       </div>
     </div>
-    <div class="step-card">
+    <div class="how-footer">
       <div class="step-n">3</div>
       <div class="step-text">
-        <strong>Deploy and start talking</strong>
-        <span>Run the install script on a VPS or any cloud machine, and start inviting people.</span>
+        <strong>Start talking</strong>
+        <span>Your messages never touch our servers.</span>
       </div>
     </div>
   </div>
@@ -61,13 +96,15 @@ import DownloadButton from "../components/DownloadButton.astro";
     <div class="feature-card">
       <span class="feature-title">Voice + video + text</span>
       <p class="feature-body">
-        LiveKit-powered voice and video, plus text channels. Everything in one app.
+        LiveKit-powered voice and video, plus text channels. Everything in one
+        app.
       </p>
     </div>
     <div class="feature-card">
       <span class="feature-title">Small and fast</span>
       <p class="feature-body">
-        Built with Tauri instead of Electron. Tiny binary, fast launch, low memory.
+        Built with Tauri instead of Electron. Tiny binary, fast launch, low
+        memory.
       </p>
     </div>
   </div>
@@ -90,7 +127,9 @@ import DownloadButton from "../components/DownloadButton.astro";
   <div class="detail-grid">
     <div class="detail-item">
       <strong>Text channels</strong>
-      <span>Organized conversations with real-time delivery over WebSocket.</span>
+      <span
+        >Organized conversations with real-time delivery over WebSocket.</span
+      >
     </div>
     <div class="detail-item">
       <strong>Voice + video</strong>
@@ -98,19 +137,31 @@ import DownloadButton from "../components/DownloadButton.astro";
     </div>
     <div class="detail-item">
       <strong>Audio pipeline</strong>
-      <span>ML noise suppression, per-user volume, sidetone, noise gate, compressor. Built in.</span>
+      <span
+        >ML noise suppression, per-user volume, sidetone, noise gate,
+        compressor. Built in.</span
+      >
     </div>
     <div class="detail-item">
       <strong>One-command deploy</strong>
-      <span>The installer provisions TLS, DNS, firewall, and the server binary on a fresh machine.</span>
+      <span
+        >The installer provisions TLS, DNS, firewall, and the server binary on a
+        fresh machine.</span
+      >
     </div>
     <div class="detail-item">
       <strong>Multi-tenant</strong>
-      <span>Host multiple communities on one machine, each with its own encrypted database.</span>
+      <span
+        >Host multiple communities on one machine, each with its own encrypted
+        database.</span
+      >
     </div>
     <div class="detail-item detail-more">
       <strong>+ many more</strong>
-      <span>Signed auto-updates, invite system, themes, session management, and more on the way.</span>
+      <span
+        >Signed auto-updates, invite system, themes, session management, and
+        more on the way.</span
+      >
     </div>
   </div>
 
@@ -123,20 +174,35 @@ import DownloadButton from "../components/DownloadButton.astro";
     <span class="roadmap-tag">Roles + permissions</span>
     <span class="roadmap-tag">Custom emoji</span>
     <span class="roadmap-tag">Mobile apps</span>
-    <a href="https://github.com/orda-oss" target="_blank" rel="noopener" class="roadmap-tag roadmap-more">+ MORE</a>
+    <a
+      href="https://github.com/orda-oss"
+      target="_blank"
+      rel="noopener"
+      class="roadmap-tag roadmap-more">+ MORE</a
+    >
   </div>
 
   <div class="section-header">Open source</div>
   <div class="oss-card">
     <p>
-      The server and the installer are open source. Read the code, audit the security,
-      run your own build.
+      The server and the installer are open source. Read the code, audit the
+      security, run your own build.
     </p>
     <div class="oss-links">
-      <a href="https://github.com/orda-oss/server" target="_blank" rel="noopener" class="oss-link">
+      <a
+        href="https://github.com/orda-oss/server"
+        target="_blank"
+        rel="noopener"
+        class="oss-link"
+      >
         orda-oss/server
       </a>
-      <a href="https://github.com/orda-oss/installer" target="_blank" rel="noopener" class="oss-link">
+      <a
+        href="https://github.com/orda-oss/installer"
+        target="_blank"
+        rel="noopener"
+        class="oss-link"
+      >
         orda-oss/installer
       </a>
     </div>
@@ -144,8 +210,15 @@ import DownloadButton from "../components/DownloadButton.astro";
 
   <div class="section-header">Get in touch</div>
   <div class="contact-bar">
-    <a href="mailto:hello@joinorda.com" class="contact-link">hello@joinorda.com</a>
-    <a href="https://github.com/orda-oss" target="_blank" rel="noopener" class="contact-link">GitHub</a>
+    <a href="mailto:hello@joinorda.com" class="contact-link"
+      >hello@joinorda.com</a
+    >
+    <a
+      href="https://github.com/orda-oss"
+      target="_blank"
+      rel="noopener"
+      class="contact-link">GitHub</a
+    >
     <a href="/contact" class="contact-link">More</a>
   </div>
 </BaseLayout>

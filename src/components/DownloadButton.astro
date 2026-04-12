@@ -38,11 +38,7 @@ const { variant = "hero" } = Astro.props;
     </div>
   ) : (
     <div class="dl-list">
-      <a
-        href="#"
-        data-platform="darwin-aarch64"
-        class="dl-link dl-list-item"
-      >
+      <a href="#" data-platform="darwin-aarch64" class="dl-link dl-list-item">
         <strong>macOS (Apple Silicon)</strong>
         <span>For M1, M2, M3, M4 Macs</span>
       </a>
@@ -158,7 +154,9 @@ const { variant = "hero" } = Astro.props;
     const main = document.getElementById("dl-main") as HTMLAnchorElement | null;
     const toggle = document.getElementById("dl-toggle");
     const dropdown = document.getElementById("dl-dropdown");
-    const allLinks = document.querySelectorAll<HTMLAnchorElement>("a.dl-link[data-platform]");
+    const allLinks = document.querySelectorAll<HTMLAnchorElement>(
+      "a.dl-link[data-platform]",
+    );
 
     // Set the visible label on the primary button immediately
     const detected = detectDefaultPlatform();
@@ -171,7 +169,10 @@ const { variant = "hero" } = Astro.props;
         dropdown.classList.toggle("open");
       });
       document.addEventListener("click", (e) => {
-        if (!toggle.contains(e.target as Node) && !dropdown.contains(e.target as Node)) {
+        if (
+          !toggle.contains(e.target as Node) &&
+          !dropdown.contains(e.target as Node)
+        ) {
           dropdown.classList.remove("open");
         }
       });

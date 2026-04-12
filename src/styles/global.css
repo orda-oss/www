@@ -280,6 +280,97 @@ nav {
   color: #999;
 }
 
+/* How it works: two-column table */
+.how-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 2px solid var(--black);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 2.5rem;
+}
+
+.how-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.how-col:first-child {
+  border-right: 1px solid #e0e0e0;
+}
+
+.how-col-title {
+  font-family: "DM Mono", monospace;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.how-join .how-col-title {
+  background: color-mix(in srgb, var(--sky) 25%, var(--white));
+}
+
+.how-host .how-col-title {
+  background: color-mix(in srgb, var(--peach) 25%, var(--white));
+}
+
+.how-step {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid #e0e0e0;
+  flex: 1;
+}
+
+.how-step:last-child {
+  border-bottom: none;
+}
+
+.how-join .how-step {
+  background: color-mix(in srgb, var(--sky) 8%, var(--white));
+}
+
+.how-host .how-step {
+  background: color-mix(in srgb, var(--peach) 8%, var(--white));
+}
+
+.how-footer {
+  grid-column: 1 / -1;
+  border-top: 1px solid #e0e0e0;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 1.1rem 1.25rem;
+  background: color-mix(in srgb, color-mix(in srgb, var(--sky), var(--peach)) 10%, var(--white));
+}
+
+.how-footer .step-text strong {
+  font-size: 16px;
+}
+
+.how-tip {
+  text-decoration: none;
+  border-bottom: 1px dashed #999;
+  cursor: help;
+}
+
+@media (max-width: 600px) {
+  .how-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .how-col:first-child {
+    border-right: none;
+    border-bottom: 2px solid var(--black);
+  }
+}
+
 /* Step cards */
 .step-cards {
   display: flex;
