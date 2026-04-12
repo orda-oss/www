@@ -9,6 +9,7 @@ const links = [
   { href: "/", label: "Home", id: "home" },
   { href: "/download", label: "Download", id: "download" },
   { href: "/about", label: "About", id: "about" },
+  { href: "/support", label: "Support", id: "support", highlight: true },
   { href: "https://github.com/orda-oss", label: "GitHub", id: "github", external: true },
 ];
 ---
@@ -23,7 +24,7 @@ const links = [
             {link.label}
           </a>
         ) : (
-          <a href={link.href} class={active === link.id ? "active" : ""}>
+          <a href={link.href} class:list={[{ active: active === link.id, "nav-highlight": link.highlight }]}>
             {link.label}
           </a>
         ),

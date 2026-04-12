@@ -106,6 +106,14 @@ nav {
   color: var(--black);
 }
 
+.nav-right a.nav-highlight {
+  color: var(--coral);
+}
+
+.nav-right a.nav-highlight:hover {
+  color: var(--black);
+}
+
 /* Hero */
 .hero {
   border: 2px solid var(--black);
