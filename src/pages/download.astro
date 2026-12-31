@@ -1,11 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import DownloadButton from "../components/DownloadButton.astro";
 ---
 
 <BaseLayout
   title="Download — orda.chat"
-  description="Download the Orda desktop app for macOS (Apple Silicon and Intel) and Windows. Free, signed and notarized, currently in beta."
+  description="Orda is archived. Development has stopped, downloads are closed, and there are no plans to resume."
   active="download"
 >
   <section class="page">
@@ -24,18 +23,14 @@ import DownloadButton from "../components/DownloadButton.astro";
     </div>
 
     <div class="notice">
-      <strong>Beta software notice.</strong> Orda is under active development. Bugs,
-      outages, and data loss are all possible across the desktop app, the central
-      API, and self-hosted servers. Read the
-      <a href="/terms">Terms of Service</a> before signing up.
+      <strong>Orda is archived.</strong> Development has stopped, downloads are
+      closed, and there are no plans to resume. Source for the server and
+      installer remains on <a
+        href="https://github.com/orda-oss"
+        target="_blank"
+        rel="noopener">GitHub</a
+      >.
     </div>
-
-    <p>
-      Pick a build for your machine. Same features, same UI, same speed across
-      every platform.
-    </p>
-
-    <DownloadButton variant="list" />
 
     <h2>System requirements</h2>
     <ul>
@@ -44,9 +39,6 @@ import DownloadButton from "../components/DownloadButton.astro";
         both supported.
       </li>
       <li><strong>Windows:</strong> Windows 10 or newer (x86_64).</li>
-      <li>
-        <strong>Mobile:</strong> iOS and Android apps will arrive eventually. No date.
-      </li>
     </ul>
 
     <h2>Auto-updates</h2>

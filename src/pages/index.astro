@@ -1,11 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import DownloadButton from "../components/DownloadButton.astro";
 ---
 
 <BaseLayout
   title="orda.chat — Self-hosted voice, video & messaging"
-  description="Voice, video, and text chat on infrastructure you control. The central API never sees your messages. Desktop app for macOS and Windows."
+  description="Orda is archived. Development has stopped, downloads are closed, and there are no plans to resume."
 >
   <section class="hero">
     <div class="hero-header">
@@ -13,9 +12,6 @@ import DownloadButton from "../components/DownloadButton.astro";
         <h1>Your camp. Your cloud.</h1>
         <p class="hero-lead">
           Voice, video, and messaging on infrastructure you control.
-        </p>
-        <p class="hero-sub">
-          Download the app, join a server, or host your own.
         </p>
       </div>
       <img
@@ -26,7 +22,15 @@ import DownloadButton from "../components/DownloadButton.astro";
         height="64"
       />
     </div>
-    <DownloadButton variant="hero" />
+    <div class="notice">
+      <strong>Orda is archived.</strong> Development has stopped, downloads are
+      closed, and there are no plans to resume. Source for the server and
+      installer remains on <a
+        href="https://github.com/orda-oss"
+        target="_blank"
+        rel="noopener">GitHub</a
+      >.
+    </div>
   </section>
 
   <div class="section-header">How it works</div>
@@ -165,23 +169,6 @@ import DownloadButton from "../components/DownloadButton.astro";
     </div>
   </div>
 
-  <div class="section-header">On the roadmap</div>
-  <div class="roadmap-bar">
-    <span class="roadmap-tag">Reactions</span>
-    <span class="roadmap-tag">DMs</span>
-    <span class="roadmap-tag">File sharing</span>
-    <span class="roadmap-tag">Full-text search</span>
-    <span class="roadmap-tag">Roles + permissions</span>
-    <span class="roadmap-tag">Custom emoji</span>
-    <span class="roadmap-tag">Mobile apps</span>
-    <a
-      href="https://github.com/orda-oss"
-      target="_blank"
-      rel="noopener"
-      class="roadmap-tag roadmap-more">+ MORE</a
-    >
-  </div>
-
   <div class="section-header">Open source</div>
   <div class="oss-card">
     <p>
@@ -222,3 +209,28 @@ import DownloadButton from "../components/DownloadButton.astro";
     <a href="/contact" class="contact-link">More</a>
   </div>
 </BaseLayout>
+
+<style is:global>
+  /* Archived homepage: monochrome everywhere except the notice. */
+  body:has(.hero) {
+    --lime: #c4c4c4;
+    --peach: #c4c4c4;
+    --lavender: #c4c4c4;
+    --sky: #c4c4c4;
+    --pink: #c4c4c4;
+    --yellow: #c4c4c4;
+  }
+
+  /* --coral is left alone: the archived badge and Support link keep it. */
+  body:has(.hero) .feature-card:nth-child(2) {
+    background: color-mix(in srgb, #c4c4c4 15%, var(--white));
+  }
+
+  body:has(.hero) .highlight-item::after {
+    color: #c4c4c4;
+  }
+
+  body:has(.hero) .notice {
+    background: color-mix(in srgb, #c4b5fd 35%, var(--white));
+  }
+</style>
