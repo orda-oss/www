@@ -39,15 +39,12 @@ Deploys to Cloudflare Workers via `wrangler deploy`.
 
 ```
 src/
-├── components/    Nav, Footer, DownloadButton (used by all pages)
+├── components/    Nav, Footer
 ├── layouts/       BaseLayout (HTML wrapper)
 ├── pages/         Routes: index, download, about, contact, support, privacy.md, terms.md, 404
 └── styles/        global.css
 public/            Favicons and logo
 ```
-
-The download buttons fetch `https://releases.orda.chat/latest.json` at runtime
-to populate platform-specific download URLs.
 
 ## Contributing
 

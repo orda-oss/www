@@ -148,6 +148,12 @@ nav {
   image-rendering: -webkit-optimize-contrast;
 }
 
+/* The logo is monochrome everywhere */
+.hero-logo,
+.page-logo {
+  filter: grayscale(1);
+}
+
 .hero h1 {
   font-size: 28px;
   font-weight: 800;
@@ -169,105 +175,6 @@ nav {
   color: #999;
   margin: 0;
   letter-spacing: 0.01em;
-}
-
-/* Download section (hero) */
-.dl-section {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.dl-primary {
-  font-family: "DM Mono", monospace;
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 0.75rem 2.5rem;
-  border: 2px solid var(--black);
-  box-shadow: var(--shadow-sm);
-  background: var(--yellow);
-  color: var(--black);
-  cursor: pointer;
-  display: inline-block;
-  transition:
-    transform 0.12s,
-    box-shadow 0.12s;
-}
-
-.dl-primary:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--black);
-  color: var(--black);
-}
-
-.dl-primary:active {
-  transform: translate(3px, 3px);
-  box-shadow: 0 0 0 var(--black);
-}
-
-.dl-other {
-  position: relative;
-  display: inline-block;
-}
-
-.dl-other-toggle {
-  font-family: "DM Mono", monospace;
-  font-size: 11px;
-  color: #999;
-  cursor: pointer;
-  letter-spacing: 0.03em;
-  border: none;
-  background: none;
-  padding: 0.3rem 0;
-}
-
-.dl-other-toggle:hover {
-  color: var(--black);
-}
-
-.dl-dropdown {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  margin-top: 0.25rem;
-  background: var(--white);
-  border: 2px solid var(--black);
-  box-shadow: var(--shadow-sm);
-  z-index: 10;
-  min-width: 220px;
-}
-
-.dl-dropdown.open {
-  display: block;
-}
-
-.dl-dropdown a {
-  font-family: "DM Mono", monospace;
-  font-size: 12px;
-  text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  display: block;
-  padding: 0.5rem 0.75rem;
-  color: var(--black);
-}
-
-.dl-dropdown a:hover {
-  background: var(--peach);
-  color: var(--black);
-}
-
-.mobile-note {
-  font-size: 11px;
-  color: #bbb;
-  margin-top: 0.4rem;
-  font-family: "DM Mono", monospace;
 }
 
 /* Section header (How it works, Features, etc.) */
